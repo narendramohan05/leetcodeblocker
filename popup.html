@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeetGate — Narendra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      width: 372px;
+      background: var(--bg);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface);
+    }
+    .brand-name {
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .brand-owner {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .main {
+      padding: 16px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .problem-title {
+      margin: 0 0 12px 0;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .problem-num {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .msg {
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      min-height: 16px;
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cell {
+      padding: 11px 14px;
+      border-right: 1px solid var(--border);
+    }
+    .cell:last-child {
+      border-right: none;
+    }
+    .cell-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .cell-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-section {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+    }
+    .footer-left {
+      display: flex;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div class="brand-name">LeetGate <span class="brand-owner" id="ownerName">/ Narendra</span></div>
+    </div>
+    <div class="status-chip">
+      <span class="status-dot dot-locked" id="statusDot"></span>
+      <span id="statusText">LOCKED</span>
+    </div>
+  </header>
+
+  <section class="main">
+    <div class="eyebrow">
+      <span id="topicLabel">ARRAYS &amp; HASHING</span>
+      <span id="diffWrap"></span>
+    </div>
+    <h1 class="problem-title" id="problemTitle">Loading assignment...</h1>
+    <div id="warmupPromptBox" style="display:none; margin-bottom:12px; padding:9px 11px; border-radius:7px; border:1px solid var(--border); background:var(--surface); font-size:12px; color:var(--text-secondary);">
+      <div id="warmupPromptText"></div>
+      <div id="warmupExampleText" class="mono" style="margin-top:5px; font-size:11px; color:var(--accent);"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-accent" id="solveBtn">Solve on LeetCode &rarr;</button>
+      <button class="btn" id="verifyBtn">Verify AC</button>
+    </div>
+    <div class="msg" id="msgLine"></div>
+  </section>
+
+  <section class="telemetry">
+    <div class="cell">
+      <div class="cell-lbl">Streak</div>
+      <div class="cell-val" id="streakVal">0d</div>
+    </div>
+    <div class="cell">
+      <div class="cell-lbl">Today</div>
+      <div class="cell-val" id="todayVal">0/1</div>
+    </div>
+    <div class="cell">
+      <div class="cell-lbl">Roadmap</div>
+      <div class="cell-val" id="solvedVal">0/174</div>
+    </div>
+  </section>
+
+  <section class="progress-section">
+    <div class="progress-row">
+      <span>Warmup + NeetCode 150</span>
+      <span class="mono" id="pctLabel">0%</span>
+    </div>
+    <div class="track">
+      <div class="track-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <button class="btn btn-ghost btn-sm" id="syncBtn">Sync LC</button>
+      <button class="btn btn-ghost btn-sm" id="emergencyBtn">15m Pass</button>
+    </div>
+    <button class="btn btn-sm" id="dashboardBtn">Open Console &#8599;</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
